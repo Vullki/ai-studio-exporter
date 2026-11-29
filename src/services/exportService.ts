@@ -22,15 +22,18 @@ export const formatMarkdown = (messages: ChatMessage[], title: string, includeTh
 
   messages.forEach(msg => {
     const roleTitle = msg.role === MessageRole.USER ? '**User**' : '**Model**';
-    md += `### ${roleTitle}\n\n`;
+    const time = msg.timestamp ? ` · ${msg.timestamp}` : '';
+    md += `### ${roleTitle}${time}\n\n`;
 
     if (includeThinking && msg.thinking) {
-      md += `> **Thinking Process**\n>\n`;
-      const thinkingLines = msg.thinking.split('\n').map(line => `> ${line}`).join('\n');
+      // Obsidian callout, folded by default; renders as a plain blockquote elsewhere.
+      md += `> [!abstract]- Thinking\n`;
+      const thinkingLines = msg.thinking.split('\n').map(line => (line ? `> ${line}` : '>')).join('\n');
       md += `${thinkingLines}\n\n`;
     }
 
-    md += `${msg.content}\n\n---\n\n`;
+    if (msg.content) md += `${msg.content}\n\n`;
+    md += `---\n\n`;
   });
 
   return md;
@@ -42,7 +45,7 @@ export const formatTxt = (messages: ChatMessage[], title: string, includeThinkin
 
   messages.forEach(msg => {
     const roleTitle = msg.role === MessageRole.USER ? 'USER' : 'MODEL';
-    txt += `[${roleTitle}] (${msg.timestamp})\n`;
+    txt += msg.timestamp ? `[${roleTitle}] (${msg.timestamp})\n` : `[${roleTitle}]\n`;
 
     if (includeThinking && msg.thinking) {
       txt += `\n--- START THINKING ---\n${msg.thinking}\n--- END THINKING ---\n\n`;
@@ -125,10 +128,15 @@ export const generatePdf = (messages: ChatMessage[], title: string, includeThink
     doc.setFontSize(10);
     doc.setTextColor(0);
 
+    // Light Markdown cleanup for the PDF's plain-text layout.
     const cleanContent = msg.content
-      .replace(/\*\*/g, '')
-      .replace(/###/g, '')
-      .replace(/`/g, '');
+      .replace(/^(`{3,})[^\n]*$/gm, '')        // code fences
+      .replace(/^#{1,6}\s+/gm, '')            // heading markers
+      .replace(/^\|(?:\s*-{3,}\s*\|)+\s*$/gm, '') // table separator rows
+      .replace(/\*\*|~~|`/g, '')
+      .replace(/(^|[\s(])\*(\S[^*]*?)\*/g, '$1$2') // italics
+      .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '$1 ($2)')
+      .replace(/\n{3,}/g, '\n\n');
 
     const lines = doc.splitTextToSize(cleanContent, maxLineWidth);
 

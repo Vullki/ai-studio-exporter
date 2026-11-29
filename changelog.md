@@ -1,5 +1,32 @@
 # Changelog - AI Studio Export (Obsidian Edition)
 
+## [Unreleased]
+
+### v1.3.1 (2026-11-29): Rebuilt extraction engine (not yet published)
+AI Studio changed its page structure, and v1.3.0's selectors (`ms-message`, `.message-row`, `.turn-container`, `.chat-item`) no longer matched anything. The scraper then fell back to collecting every `div` on the page: a one-turn chat exported as 47 "Model" messages (182 KB), with the conversation repeated 3-4 times, AI Studio's Run settings panel included, and all formatting flattened.
+
+**Fixed**
+- Reads AI Studio's current chat components (`ms-chat-turn`, `.chat-turn-container.user|model`, `ms-prompt-chunk`, `ms-text-chunk`, `ms-thought-chunk`). The "grab every div" fallback is gone; if no chat is found the export now fails with a clear message instead of dumping the page.
+- User and model turns are told apart from AI Studio's own role class.
+- Long chats: AI Studio only renders turns near the viewport, so each turn is scrolled into view and read once its content has settled. The scroll position is restored afterwards.
+- Thinking: the collapsed "Thoughts" panel is opened, read and closed again, and attached to the answer it belongs to (AI Studio shows it as a separate turn). Its timestamp carries over to the answer.
+- Collapsed code blocks are expanded for reading and collapsed again.
+- UI text (Run settings, "Expand to view model thoughts", icon names, keyboard help) no longer leaks into exports.
+
+**New: real Markdown**
+- The rendered page is converted back to Markdown instead of copied as plain text: headings, bold / italic / strikethrough, inline code, links, nested bullet and numbered lists (with `start`), task checklists (`- [x]` / `- [ ]`), GFM tables (first row as header, empty cells kept, `|` escaped), nested blockquotes, horizontal rules, fenced code blocks with their language, footnotes (`[^1]` and `[^1]:`), and math as `$...$` / `$$...$$` from KaTeX's LaTeX source (previously each formula appeared three times).
+- Markdown export: thinking is an Obsidian callout folded by default (`> [!abstract]- Thinking`), and each message heading shows AI Studio's time.
+- PDF: cleaner text (code fences, heading marks, table separators and link syntax removed).
+
+**Verified** on the live AI Studio page (2026-11-29) with a one-turn test chat covering every format: 2 messages (user + model with thinking), every element counted against the page, no UI text. The installed-extension end-to-end export is still to be checked.
+
+**Known limit (unchanged from v1.3.0):** PDF uses jsPDF's built-in Helvetica, which has no Arabic or Cyrillic glyphs, so those scripts do not render in PDF. Markdown, JSON and TXT are fine.
+
+### 2026-11-29: Project history archived (no code change)
+- Gathered every surviving AI build session for the extension, its landing page and its assets into a local `session-history/` folder with an `INDEX.md` timeline. The folder is excluded from git (`.git/info/exclude`) and is not part of this repository.
+- Recovered the full text of the 8 Antigravity build sessions (2026-01-15 → 2026-03-14). Their chat files are stored encrypted, so they were replayed read-only through the Antigravity CLI.
+- No extension, manifest or build changes; the published version stays v1.3.0.
+
 ## [v1.3.0] - 2026-03-20 🖤
 ### 🚀 Official Chrome Web Store Release
 - Published on Chrome Web Store after 4 submission rounds

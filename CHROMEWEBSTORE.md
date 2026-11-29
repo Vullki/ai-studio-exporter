@@ -1,0 +1,126 @@
+# Chrome Web Store Listing — AI Studio Exporter | Obsidian Edition
+
+> Last Updated: 2026-11-29
+>
+> Single source of truth for the Developer Dashboard. `STORE_LISTING.md` is the older v1.3.0 draft and still lists permissions the extension no longer asks for (`scripting`, `downloads`); use this file instead.
+
+## Store Listing
+
+**Extension Name**
+AI Studio Exporter | Obsidian Edition
+
+**Short Description** (manifest, 117 chars)
+Export Google AI Studio chats to Markdown, PDF, JSON & TXT. Obsidian-optimized with reasoning block extraction.
+
+**Detailed Description**
+
+AI Studio Exporter saves your Google AI Studio conversations as clean files you can keep: Markdown for Obsidian, PDF, JSON or plain text.
+
+What you get
+Real Markdown: headings, bold and italic text, nested lists, task checklists, tables, quotes, footnotes and code blocks with their language all come through as proper Markdown, ready for your Obsidian vault.
+Math stays math: formulas are saved as $...$ and $$...$$ so Obsidian renders them.
+Reasoning on demand: turn on "Include Reasoning" to save the model's thinking with each answer, as a folded Obsidian callout.
+Whole conversations: every turn is exported, even in long chats where AI Studio only shows part of the conversation on screen.
+Four formats: Markdown (.md), PDF (.pdf), JSON (.json) and plain text (.txt).
+
+How to use it
+1. Open a conversation on Google AI Studio.
+2. Click the extension icon in your toolbar.
+3. Turn "Include Reasoning" on or off.
+4. Pick a format. The file downloads straight away.
+
+Privacy
+Everything happens in your browser. The extension reads only the AI Studio tab you export from, collects no data, has no analytics and talks to no server.
+
+Support
+Questions or problems: open an issue on GitHub (github.com/Vullki/ai-studio-exporter/issues).
+
+**Category**
+Tools (current store category; the old draft said Productivity)
+
+**Single Purpose**
+Export the open Google AI Studio conversation to a Markdown, PDF, JSON or text file.
+
+**Primary Language**
+English
+
+## Graphics & Assets
+
+| Asset | Dimensions | Status | Filename |
+|-------|-----------|--------|----------|
+| Store Icon | 128×128 PNG | ✅ Ready | `public/icons/icon128.png` |
+| Screenshots | 1280×800 or 640×400 | 🟡 Needs update | live on the store since v1.3.0; sources kept locally |
+| Small Promo Tile | 440×280 | ✅ Ready (v1.3.0) | `AI-STUDIO-ICONS` |
+| Marquee Promo Tile | 1400×560 | ✅ Ready (v1.3.0) | `AI-STUDIO-ICONS` |
+
+### Screenshot Notes
+The popup UI did not change in v1.3.1, so the current screenshots stay valid. Worth adding: one shot of an exported note open in Obsidian (table, code block, math and the folded Thinking callout), since that is what v1.3.1 improves.
+
+## Permissions Justification
+
+| Permission | Type | Justification |
+|------------|------|---------------|
+| `activeTab` | permissions | When the user clicks Export in the popup, the extension reads the conversation in the AI Studio tab they are looking at, so it can turn it into a file. It never reads other tabs. |
+| `*://aistudio.google.com/*` | host_permissions | The exporter's reading script runs only on Google AI Studio, where the conversations are. No other site is touched. |
+
+Content script: `src/content.js` runs only on `*://aistudio.google.com/*`. It reads the chat that is on the page when the user asks for an export, and it never changes the conversation.
+
+Files are saved through a normal browser download from the popup, so no `downloads` permission is needed.
+
+## Privacy & Data Use
+
+### Data Collection
+
+**Does the extension collect user data?** No.
+
+The conversation text is read from the page only to build the file the user asked for, inside the browser. Nothing is stored by the extension and nothing is sent anywhere.
+
+| Data Type | Collected? | Transmitted Off-Device? | Purpose | Shared with Third Parties? |
+|-----------|-----------|------------------------|---------|---------------------------|
+| Website content | Read locally, not collected | No | Building the export file the user requested | No |
+| All other types | No | No | — | No |
+
+### Data Use Certification
+- [x] Data is NOT sold to third parties
+- [x] Data is NOT used for purposes unrelated to the extension's core functionality
+- [x] Data is NOT used for creditworthiness or lending purposes
+
+**Remote code:** none. All scripts and fonts ship inside the package.
+
+## Privacy Policy
+
+**Privacy Policy URL:** not re-checked in this session; confirm the URL set in the Developer Dashboard.
+Source text: `PRIVACY_POLICY.md`. It still lists the `downloads` permission, which the extension has not used since v1.3.0. Update it before or with the next submission.
+
+## Distribution
+
+**Visibility:** Public
+**Regions:** All regions
+
+## Developer Info
+
+**Publisher Name:** DARK (non-trader)
+**Support URL:** https://github.com/Vullki/ai-studio-exporter/issues
+**Homepage URL:** https://ai-exporter.pro
+Note: the manifest's `homepage_url` still points at the old GitHub org name (DVRK-ORG), which works only through GitHub's redirect. Rename PR #1 changes it.
+
+## Version History
+
+| Version | Date | Changes | Status |
+|---------|------|---------|--------|
+| 1.3.1 | 2026-11-29 | Rebuilt extraction for AI Studio's current page: correct user/model turns, full long chats, thinking attached to its answer, no UI text, real Markdown (tables, code, lists, checklists, math, footnotes). | Draft |
+| 1.3.0 | 2026-03-20 | First public release (after 4 review rounds). | Published |
+
+## Review Notes
+
+### Known Issues / Limitations
+- PDF export uses a built-in font without Arabic or Cyrillic glyphs, so those scripts do not show in PDFs. Markdown, JSON and TXT keep them.
+- Attachments in a chat (images, audio, files) are noted as `[Attachment: ...]`, not exported.
+- If AI Studio changes its page structure again, export will stop with a clear "No conversation found" message instead of producing a broken file.
+
+### Rejection History
+| Date | Reason | Fix Applied | Resubmitted |
+|------|--------|-------------|-------------|
+| 2026-02-14 | Unused `scripting` permission | Removed; declarative content script | Yes |
+| 2026-02-17 | Remote Google Fonts + unused `downloads` | Fonts bundled; Blob downloads | Yes |
+| 2026-03-14 | "Remotely hosted code" (Vite `crossorigin`, jsPDF CDN string) | `stripCrossorigin` plugin + `@rollup/plugin-replace` | Yes, approved 2026-03-20 |
