@@ -17,8 +17,10 @@ AI Studio changed its page structure, and v1.3.0's selectors (`ms-message`, `.me
 - The rendered page is converted back to Markdown instead of copied as plain text: headings, bold / italic / strikethrough, inline code, links, nested bullet and numbered lists (with `start`), task checklists (`- [x]` / `- [ ]`), GFM tables (first row as header, empty cells kept, `|` escaped), nested blockquotes, horizontal rules, fenced code blocks with their language, footnotes (`[^1]` and `[^1]:`), and math as `$...$` / `$$...$$` from KaTeX's LaTeX source (previously each formula appeared three times).
 - Markdown export: thinking is an Obsidian callout folded by default (`> [!abstract]- Thinking`), and each message heading shows AI Studio's time.
 - PDF: cleaner text (code fences, heading marks, table separators and link syntax removed).
+- Links: AI Studio routes every link through `google.com/url?q=…`; exports now keep the real destination (e.g. `https://obsidian.md`).
+- Nested lists stay tight: no blank line between a list item and its sub-list, so Obsidian doesn't space the whole list out.
 
-**Verified** on the live AI Studio page (2026-11-29) with a one-turn test chat covering every format: 2 messages (user + model with thinking), every element counted against the page, no UI text. The installed-extension end-to-end export is still to be checked.
+**Verified** on the live AI Studio page (2026-11-29) with a one-turn test chat covering every format: 2 messages (user + model with thinking), every element counted against the page, no UI text. Then end to end with the unpacked extension (MD + JSON exports read line by line: all formats intact, file name no longer cut off). The link and list fixes came after that test and were checked on a local sample page only.
 
 **Known limit (unchanged from v1.3.0):** PDF uses jsPDF's built-in Helvetica, which has no Arabic or Cyrillic glyphs, so those scripts do not render in PDF. Markdown, JSON and TXT are fine.
 
