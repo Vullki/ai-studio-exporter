@@ -42,6 +42,7 @@ On 2026-11-30 a 2,600-word test chat (every format in one answer) was exported i
 - **Privacy policy:** the dashboard URL pointed at `github.com/DVRK-ORG/ai-studio-exporter#privacy`, a README section that never existed; it now opens [`PRIVACY_POLICY.md`](PRIVACY_POLICY.md) on Vullki. The policy itself no longer lists the `downloads` permission, which the extension dropped before v1.3.0.
 - **Links checked:** homepage `ai-exporter.pro`, support `github.com/vullki/ai-studio-exporter/issues`, the privacy policy and the repo all return 200.
 - **Website ai-exporter.pro:** its rename PR (`Vullki/ai-exporter-site` #1, 7 links in the header, hero, call-to-action, footer and GitHub button) was merged and deployed by Cloudflare Pages; the live page now links `github.com/Vullki` and `github.com/Vullki/ai-studio-exporter`, with no `DVRK-ORG` left.
+- **Product Hunt** (launch 1103412, live since 2026-03-24): the extra link and the GitHub link in the maker comment now point at `github.com/Vullki/ai-studio-exporter`; the comment's wording is unchanged.
 
 ### 2026-11-29: Project history archived (no code change)
 - Gathered every surviving AI build session for the extension, its landing page and its assets into a local `session-history/` folder with an `INDEX.md` timeline. The folder is excluded from git (`.git/info/exclude`) and is not part of this repository.
