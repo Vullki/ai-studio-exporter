@@ -19,6 +19,7 @@ AI Studio changed its page structure, and v1.3.0's selectors (`ms-message`, `.me
 - PDF: cleaner text (code fences, heading marks, table separators and link syntax removed).
 - Links: AI Studio routes every link through `google.com/url?q=…`; exports now keep the real destination (e.g. `https://obsidian.md`).
 - Nested lists stay tight: no blank line between a list item and its sub-list, so Obsidian doesn't space the whole list out.
+- GitHub links now point at the `Vullki` organization (rename PR #1, merged 2026-11-30): the manifest's `homepage_url`, the popup's GitHub and issues links, LICENSE, PRIVACY_POLICY and README. The published v1.3.0 still links to the old `DVRK-ORG` name, which only works through GitHub's redirect.
 
 **Verified** on the live AI Studio page (2026-11-29) with a one-turn test chat covering every format: 2 messages (user + model with thinking), every element counted against the page, no UI text. Then end to end with the unpacked extension (MD + JSON exports read line by line: all formats intact, file name no longer cut off). The link and list fixes came after that test and were checked on a local sample page only.
 

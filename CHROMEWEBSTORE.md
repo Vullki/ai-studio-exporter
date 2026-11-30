@@ -102,7 +102,7 @@ Source text: `PRIVACY_POLICY.md`. It still lists the `downloads` permission, whi
 **Publisher Name:** DARK (non-trader)
 **Support URL:** https://github.com/Vullki/ai-studio-exporter/issues
 **Homepage URL:** https://ai-exporter.pro
-Note: the manifest's `homepage_url` still points at the old GitHub org name (DVRK-ORG), which works only through GitHub's redirect. Rename PR #1 changes it.
+The manifest's `homepage_url` and the popup's GitHub / issues links point at `github.com/Vullki/ai-studio-exporter` since rename PR #1 was merged (2026-11-30), so v1.3.1 is the first Store version without the old DVRK-ORG links.
 
 ## Version History
 
