@@ -16,14 +16,23 @@ AI Studio changed its page structure, and v1.3.0's selectors (`ms-message`, `.me
 **New: real Markdown**
 - The rendered page is converted back to Markdown instead of copied as plain text: headings, bold / italic / strikethrough, inline code, links, nested bullet and numbered lists (with `start`), task checklists (`- [x]` / `- [ ]`), GFM tables (first row as header, empty cells kept, `|` escaped), nested blockquotes, horizontal rules, fenced code blocks with their language, footnotes (`[^1]` and `[^1]:`), and math as `$...$` / `$$...$$` from KaTeX's LaTeX source (previously each formula appeared three times).
 - Markdown export: thinking is an Obsidian callout folded by default (`> [!abstract]- Thinking`), and each message heading shows AI Studio's time.
-- PDF: cleaner text (code fences, heading marks, table separators and link syntax removed).
+- PDF rebuilt (2026-11-30):
+  - **Long answers no longer cut off.** The PDF checked for a page break once per message, so anything past the first page of a long answer was silently dropped (also true in v1.3.0). Pages now break line by line: a 2,600-word test answer went from 3 pages, cut mid-list, to 8 complete pages.
+  - Headings in bold at three sizes, bullets and numbered lists indented by level, `[x]` / `[ ]` checklists, blockquotes with a side bar, code in a monospaced block, horizontal rules, footnotes as `[1]`.
+  - Tables drawn as a real grid: bordered cells, shaded bold header row, column widths from the content, empty cells kept, rows split across pages.
+  - Thinking keeps its paragraphs and bold section titles (it was one run-on block with `**` marks showing).
+  - Message time next to USER / MODEL.
+  - Emoji are left out and text in scripts the PDF font can't draw (Arabic, Cyrillic, CJK) becomes a short note pointing to the Markdown / TXT / JSON export, instead of garbage like `Ø=Ü:`. Common symbols are mapped (`→` to `->`, `≤` to `<=`).
+- File names: every format now uses the same name, up to 60 characters and never cut mid-word with a trailing `_` (the PDF was cut at 30, e.g. `building_a_personal_knowledge_.pdf`). Letters in any script are kept, so an Arabic chat title gives an Arabic file name instead of `export`.
 - Links: AI Studio routes every link through `google.com/url?q=…`; exports now keep the real destination (e.g. `https://obsidian.md`).
 - Nested lists stay tight: no blank line between a list item and its sub-list, so Obsidian doesn't space the whole list out.
 - GitHub links now point at the `Vullki` organization (rename PR #1, merged 2026-11-30): the manifest's `homepage_url`, the popup's GitHub and issues links, LICENSE, PRIVACY_POLICY and README. The published v1.3.0 still links to the old `DVRK-ORG` name, which only works through GitHub's redirect.
 
 **Verified** on the live AI Studio page (2026-11-29) with a one-turn test chat covering every format: 2 messages (user + model with thinking), every element counted against the page, no UI text. Then end to end with the unpacked extension (MD + JSON exports read line by line: all formats intact, file name no longer cut off). The link and list fixes came after that test and were checked on a local sample page only.
 
-**Known limit (unchanged from v1.3.0):** PDF uses jsPDF's built-in Helvetica, which has no Arabic or Cyrillic glyphs, so those scripts do not render in PDF. Markdown, JSON and TXT are fine.
+On 2026-11-30 a 2,600-word test chat (every format in one answer) was exported in all four formats from the installed unpacked extension: Markdown, JSON and TXT complete and clean, real link targets, tight nested lists, no UI text. The PDF from that run showed the cut-off and garbled-emoji bugs above; the rebuilt PDF code was then checked by rendering the same JSON export in Node (8 complete pages, plus a 45-row table across a page break).
+
+**Known limit:** PDF uses jsPDF's built-in Helvetica, which has no Arabic or Cyrillic glyphs; such text is now replaced by a short note in the PDF instead of garbage. Markdown, JSON and TXT keep every script.
 
 ### 2026-11-29: Project history archived (no code change)
 - Gathered every surviving AI build session for the extension, its landing page and its assets into a local `session-history/` folder with an `INDEX.md` timeline. The folder is excluded from git (`.git/info/exclude`) and is not part of this repository.

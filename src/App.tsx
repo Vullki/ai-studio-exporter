@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import { Button } from './components/Button';
 import { ExportFormat, ExtractResponse } from './types';
-import { formatMarkdown, formatTxt, generatePdf, downloadFile } from './services/exportService';
+import { formatMarkdown, formatTxt, generatePdf, downloadFile, fileSafeName } from './services/exportService';
 
 declare const chrome: any;
 
@@ -57,7 +57,7 @@ const App: React.FC = () => {
 
       const { data, title } = response;
       const rawTitle = title || 'export';
-      const safeTitle = rawTitle.replace(/[^a-z0-9]/gi, '_').toLowerCase().substring(0, 40) || 'export';
+      const safeTitle = fileSafeName(rawTitle, 'export');
 
       switch (format) {
         case 'JSON':
@@ -70,7 +70,7 @@ const App: React.FC = () => {
           downloadFile(`${safeTitle}.txt`, formatTxt(data, rawTitle, includeThinking), 'text/plain');
           break;
         case 'PDF':
-          generatePdf(data, rawTitle, includeThinking);
+          generatePdf(data, rawTitle, includeThinking, safeTitle);
           break;
       }
 
