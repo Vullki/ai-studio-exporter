@@ -1,6 +1,6 @@
 # Chrome Web Store Listing — AI Studio Exporter | Obsidian Edition
 
-> Last Updated: 2026-11-29
+> Last Updated: 2026-11-30
 >
 > Single source of truth for the Developer Dashboard. `STORE_LISTING.md` is the older v1.3.0 draft and still lists permissions the extension no longer asks for (`scripting`, `downloads`); use this file instead.
 
@@ -89,8 +89,8 @@ The conversation text is read from the page only to build the file the user aske
 
 ## Privacy Policy
 
-**Privacy Policy URL:** not re-checked in this session; confirm the URL set in the Developer Dashboard.
-Source text: `PRIVACY_POLICY.md`. It still lists the `downloads` permission, which the extension has not used since v1.3.0. Update it before or with the next submission.
+**Privacy Policy URL:** https://github.com/Vullki/ai-studio-exporter/blob/main/PRIVACY_POLICY.md (set in the dashboard on 2026-11-30; it was `github.com/DVRK-ORG/ai-studio-exporter#privacy`, an anchor the README never had).
+Source text: `PRIVACY_POLICY.md`, updated 2026-11-30 to list only `activeTab` and the AI Studio host permission.
 
 ## Distribution
 
@@ -109,13 +109,13 @@ The manifest's `homepage_url` and the popup's GitHub / issues links point at `gi
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 1.3.1 | 2026-11-29 | Rebuilt extraction for AI Studio's current page: correct user/model turns, full long chats, thinking attached to its answer, no UI text, real Markdown (tables, code, lists, checklists, math, footnotes). | Draft |
+| 1.3.1 | 2026-11-30 | Rebuilt extraction for AI Studio's current page: correct user/model turns, full long chats, thinking attached to its answer, no UI text, real Markdown (tables, code, lists, checklists, math, footnotes). PDF no longer cut off after the first page; tables as a grid. | Submitted 2026-11-30, pending review (auto-publish on) |
 | 1.3.0 | 2026-03-20 | First public release (after 4 review rounds). | Published |
 
 ## Review Notes
 
 ### Known Issues / Limitations
-- PDF export uses a built-in font without Arabic or Cyrillic glyphs, so those scripts do not show in PDFs. Markdown, JSON and TXT keep them.
+- PDF export uses a built-in font without Arabic or Cyrillic glyphs; such text is replaced by a short note in the PDF (emoji are left out). Markdown, JSON and TXT keep everything.
 - Attachments in a chat (images, audio, files) are noted as `[Attachment: ...]`, not exported.
 - If AI Studio changes its page structure again, export will stop with a clear "No conversation found" message instead of producing a broken file.
 
@@ -125,3 +125,9 @@ The manifest's `homepage_url` and the popup's GitHub / issues links point at `gi
 | 2026-02-14 | Unused `scripting` permission | Removed; declarative content script | Yes |
 | 2026-02-17 | Remote Google Fonts + unused `downloads` | Fonts bundled; Blob downloads | Yes |
 | 2026-03-14 | "Remotely hosted code" (Vite `crossorigin`, jsPDF CDN string) | `stripCrossorigin` plugin + `@rollup/plugin-replace` | Yes, approved 2026-03-20 |
+
+## Submission 2026-11-30 (v1.3.1)
+- Package `releases/ai-studio-exporter-v1.3.1.zip` (git-ignored), 107 files, 1,805,831 bytes, SHA-256 `50a4bff5c8341724840d023c8a0e4eeb5b1b876fa3d57ecad371bdf7f9a31ecc`. Same permissions as 1.3.0 (`activeTab` + `*://aistudio.google.com/*`), so users see no new permission prompt.
+- Store description edited to match the real features: removed the claims of YAML frontmatter, tags and wikilinks (the export never added them), added Whole Conversations and the PDF script limit, GitHub link moved from DVRK-ORG to Vullki.
+- Privacy policy URL changed as above. Homepage `ai-exporter.pro` and support URL `github.com/vullki/ai-studio-exporter/issues` checked: both 200.
+- Submitted for review with "publish automatically after review" ticked. Status: Pending review.

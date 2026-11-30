@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-### v1.3.1 (2026-11-29): Rebuilt extraction engine (not yet published)
+### v1.3.1 (2026-11-29): Rebuilt extraction engine (submitted to the Chrome Web Store 2026-11-30, pending review)
 AI Studio changed its page structure, and v1.3.0's selectors (`ms-message`, `.message-row`, `.turn-container`, `.chat-item`) no longer matched anything. The scraper then fell back to collecting every `div` on the page: a one-turn chat exported as 47 "Model" messages (182 KB), with the conversation repeated 3-4 times, AI Studio's Run settings panel included, and all formatting flattened.
 
 **Fixed**
