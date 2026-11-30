@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Effective Date: January 15, 2026**
+**Effective Date: January 15, 2026** · **Last updated: November 30, 2026**
 
 The **AI Studio Exporter | Obsidian Edition** extension ("the Extension") is dedicated to protecting your privacy. This policy explains our data handling practices.
 
@@ -16,8 +16,9 @@ The Extension **does not collect, store, or transmit any personal data**.
 The Extension requires the following permissions to function:
 
 - `activeTab`: To extract chat data from the AI Studio page you are currently viewing.
-- `downloads`: To save the exported files (Markdown, PDF, JSON, TXT) to your computer.
 - `hostPermissions`: Specifically for AI Studio domains (`*://aistudio.google.com/*`) to enable the extraction engine.
+
+Exported files are saved through your browser's normal download, so the Extension does not need the `downloads` permission.
 
 ## 3. Third-Party Services
 
