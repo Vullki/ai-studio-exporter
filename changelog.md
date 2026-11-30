@@ -34,6 +34,15 @@ On 2026-11-30 a 2,600-word test chat (every format in one answer) was exported i
 
 **Known limit:** PDF uses jsPDF's built-in Helvetica, which has no Arabic or Cyrillic glyphs; such text is now replaced by a short note in the PDF instead of garbage. Markdown, JSON and TXT keep every script.
 
+**Submitted** to the Chrome Web Store on 2026-11-30: package `ai-studio-exporter-v1.3.1.zip` (107 files, 1,805,831 bytes, SHA-256 `50a4bff5…31ecc`), same permissions as v1.3.0 (`activeTab` + `*://aistudio.google.com/*`), so users get no new permission prompt. Status: pending review, published automatically once approved.
+
+### 2026-11-30: Store listing, privacy policy and website brought up to date (no code change)
+- **Publisher name** on the Chrome Web Store is now **VULLKI** (was "DARK"), with the public contact `admin@vullki.com`. It is an account setting, so the IPE listing shows it too.
+- **Store description** matches what the extension really does: removed the claims that the Markdown export adds YAML frontmatter, tags and wikilinks (it never did), added full-conversation export and the PDF's script limit, and moved the GitHub link from `DVRK-ORG` to `Vullki`.
+- **Privacy policy:** the dashboard URL pointed at `github.com/DVRK-ORG/ai-studio-exporter#privacy`, a README section that never existed; it now opens [`PRIVACY_POLICY.md`](PRIVACY_POLICY.md) on Vullki. The policy itself no longer lists the `downloads` permission, which the extension dropped before v1.3.0.
+- **Links checked:** homepage `ai-exporter.pro`, support `github.com/vullki/ai-studio-exporter/issues`, the privacy policy and the repo all return 200.
+- **Website ai-exporter.pro:** its rename PR (`Vullki/ai-exporter-site` #1, 7 links in the header, hero, call-to-action, footer and GitHub button) was merged and deployed by Cloudflare Pages; the live page now links `github.com/Vullki` and `github.com/Vullki/ai-studio-exporter`, with no `DVRK-ORG` left.
+
 ### 2026-11-29: Project history archived (no code change)
 - Gathered every surviving AI build session for the extension, its landing page and its assets into a local `session-history/` folder with an `INDEX.md` timeline. The folder is excluded from git (`.git/info/exclude`) and is not part of this repository.
 - Recovered the full text of the 8 Antigravity build sessions (2026-01-15 → 2026-03-14). Their chat files are stored encrypted, so they were replayed read-only through the Antigravity CLI.
