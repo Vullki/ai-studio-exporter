@@ -1,8 +1,9 @@
 # Changelog - AI Studio Export (Obsidian Edition)
 
-## [Unreleased]
+## [v1.3.1] - 2026-12-01: Rebuilt extraction engine
 
-### v1.3.1 (2026-11-29): Rebuilt extraction engine (submitted to the Chrome Web Store 2026-11-30, pending review)
+Built 2026-11-29, live on the Chrome Web Store since 2026-12-01.
+
 AI Studio changed its page structure, and v1.3.0's selectors (`ms-message`, `.message-row`, `.turn-container`, `.chat-item`) no longer matched anything. The scraper then fell back to collecting every `div` on the page: a one-turn chat exported as 47 "Model" messages (182 KB), with the conversation repeated 3-4 times, AI Studio's Run settings panel included, and all formatting flattened.
 
 **Fixed**
@@ -34,7 +35,7 @@ On 2026-11-30 a 2,600-word test chat (every format in one answer) was exported i
 
 **Known limit:** PDF uses jsPDF's built-in Helvetica, which has no Arabic or Cyrillic glyphs; such text is now replaced by a short note in the PDF instead of garbage. Markdown, JSON and TXT keep every script.
 
-**Submitted** to the Chrome Web Store on 2026-11-30: package `ai-studio-exporter-v1.3.1.zip` (107 files, 1,805,831 bytes, SHA-256 `50a4bff5…31ecc`), same permissions as v1.3.0 (`activeTab` + `*://aistudio.google.com/*`), so users get no new permission prompt. Status: pending review, published automatically once approved.
+**Submitted** to the Chrome Web Store on 2026-11-30: package `ai-studio-exporter-v1.3.1.zip` (107 files, 1,805,831 bytes, SHA-256 `50a4bff5…31ecc`), same permissions as v1.3.0 (`activeTab` + `*://aistudio.google.com/*`), so users get no new permission prompt. **Approved and published** on 2026-12-01.
 
 ### 2026-11-30: Store listing, privacy policy and website brought up to date (no code change)
 - **Publisher name** on the Chrome Web Store is now **VULLKI** (was "DARK"), with the public contact `admin@vullki.com`. It is an account setting, so the IPE listing shows it too.
