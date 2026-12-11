@@ -37,6 +37,8 @@ On 2026-11-30 a 2,600-word test chat (every format in one answer) was exported i
 
 **Submitted** to the Chrome Web Store on 2026-11-30: package `ai-studio-exporter-v1.3.1.zip` (107 files, 1,805,831 bytes, SHA-256 `50a4bff5…31ecc`), same permissions as v1.3.0 (`activeTab` + `*://aistudio.google.com/*`), so users get no new permission prompt. **Approved and published** on 2026-12-01.
 
+**GitHub Release** [v1.3.1](https://github.com/Vullki/ai-studio-exporter/releases/tag/v1.3.1) published on 2026-12-11 (Latest), tagged on `a6fe48b`, the commit the store package was built from. Its ZIP is a fresh build of that commit (107 files, 1,796,048 bytes, SHA-256 `be0a8415…f9c3fe6`): the code is the same as the store package, and the three icons show the same pixels without the old image metadata.
+
 ### 2026-11-30: Store listing, privacy policy and website brought up to date (no code change)
 - **Publisher name** on the Chrome Web Store is now **VULLKI** (was "DARK"), with the public contact `admin@vullki.com`. It is an account setting, so the IPE listing shows it too.
 - **Store description** matches what the extension really does: removed the claims that the Markdown export adds YAML frontmatter, tags and wikilinks (it never did), added full-conversation export and the PDF's script limit, and moved the GitHub link from `DVRK-ORG` to `Vullki`.
