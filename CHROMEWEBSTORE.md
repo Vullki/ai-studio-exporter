@@ -128,6 +128,7 @@ The manifest's `homepage_url` and the popup's GitHub / issues links point at `gi
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| next | not released | PDF library jsPDF 3.0.4 → 4.2.1 (security notices in features the extension does not use). Exports unchanged. No new permission, no change to the listing or the privacy answers. | Prepared, not submitted; version number not set |
 | 1.4.0 | 2026-12-22 | Feedback button in the popup (opens vullki.com/feedback in a new tab), in place of the Report Bug icon. Thinking exports again after AI Studio's page change; programs Gemini runs are exported as code; missing messages are noted; times and chat names fixed. No new permission. | Submitted 2026-12-22, pending review |
 | 1.3.1 | 2026-11-30 | Rebuilt extraction for AI Studio's current page: correct user/model turns, full long chats, thinking attached to its answer, no UI text, real Markdown (tables, code, lists, checklists, math, footnotes). PDF no longer cut off after the first page; tables as a grid. | Published 2026-12-01 |
 | 1.3.0 | 2026-03-20 | First public release (after 4 review rounds). | Published |
@@ -147,6 +148,8 @@ The manifest's `homepage_url` and the popup's GitHub / issues links point at `gi
 | 2026-02-14 | Unused `scripting` permission | Removed; declarative content script | Yes |
 | 2026-02-17 | Remote Google Fonts + unused `downloads` | Fonts bundled; Blob downloads | Yes |
 | 2026-03-14 | "Remotely hosted code" (Vite `crossorigin`, jsPDF CDN string) | `stripCrossorigin` plugin + `@rollup/plugin-replace` | Yes, approved 2026-03-20 |
+
+**jsPDF and the remote code rule (checked again 2026-12-22 for jsPDF 4.2.1):** jsPDF still carries the same `cdnjs` address for its "open in a new window" mode, and `vite.config.ts` still replaces it with `data:text/javascript,`. If a later jsPDF changes that address, the replacement stops matching without an error, so search `dist/` for `cdnjs`, `unpkg` and `jsdelivr` before every upload. One difference a reviewer could see: jsPDF 4 writes that mode as `createElement("script")` instead of a `<script>` string. The extension never calls it; PDFs are saved with `save()`, which does not go through it.
 
 ## Submission 2026-12-22 (v1.4.0)
 - `releases/ai-studio-exporter-v1.4.0.zip` (git-ignored), built from commit `ab8b1f3`: 107 files, 1,797,476 bytes, SHA-256 `18c53a3377b0f0a642b67482711e2f26c32a6adfe4afa43767e12c986a479e93`. Same permissions as 1.3.1. The same file is on the GitHub release v1.4.0 (downloaded back, hash equal).

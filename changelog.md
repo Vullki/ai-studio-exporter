@@ -1,5 +1,19 @@
 # Changelog - AI Studio Export (Obsidian Edition)
 
+## [Unreleased]: jsPDF 4
+
+Prepared 2026-12-22, after v1.4.0 was packaged. Not in v1.4.0.
+
+**Changed**
+- **PDF library updated:** `jspdf` 3.0.4 → 4.2.1, and with it `dompurify` 3.3.1 → 3.5.2 and `fflate` 0.8.2 → 0.8.4. `npm audit --omit=dev` listed all three (critical, high, moderate) and now finds nothing. Updating jsPDF alone cleared only jsPDF: the other two needed their own update in the lockfile.
+- PDF exports do not change.
+
+**Were users affected?** No. Every one of the notices needs a feature the extension never uses. It only calls jsPDF's text, line, box, font, colour, page and `save()` functions. The notices are about `html()`, `addImage()`, `addJS()`, `addMetadata()`, `createAnnotation()`, form fields, the new-window modes of `output()`, and reading files in Node.js. DOMPurify is only loaded by `html()`, and jsPDF never calls fflate's unzip code.
+
+**Verified** with the released v1.4.0 package against a build with the new version, both in Chromium, exporting the same chats from the real popup with a fixed clock: 18 PDFs, 203 pages, 74,919 words. Page counts, every word and its position, and every rendered pixel match. The files are identical byte for byte, except for the jsPDF version written in the PDF's "Producer" field. Markdown, JSON and TXT match too. The chats covered every kind of formatting the PDF supports, tables and code across pages, this repo's own documents, 180 random messages, Arabic, Russian and emoji, and both saved AI Studio layouts, with reasoning on and off. `npm test`: 21 of 21.
+
+**Package:** no address of a script on another server (`cdnjs`, `unpkg`, `jsdelivr`), and the same list of addresses as v1.4.0.
+
 ## [v1.4.0] - 2026-12-22: Feedback button, and thinking exports again
 
 On GitHub since 2026-12-22; submitted to the Chrome Web Store the same day, waiting for Google's review.
