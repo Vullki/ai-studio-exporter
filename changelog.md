@@ -26,7 +26,7 @@ No new permission: still `activeTab` and `*://aistudio.google.com/*` only.
 
 **Tests:** `npm test` now runs the real page script against saved copies of AI Studio's old and new layout (made-up text), so the next change by Google shows up in a test. v1.3.1's script fails most of them.
 
-**Verified** on the live AI Studio page (2026-12-22) with the built page script and four test chats: one with web search and a program, one long enough to scroll (20 messages), one without thinking, and one of about 2,800 words. With reasoning on and off, every message, its role, its time and all of the thinking were compared with the page, word for word. In Chromium, with the built extension: the button by mouse and keyboard, the link from the real toolbar popup, the warning, and all four formats. On the old layout, all four exports still match v1.3.1.
+**Verified** on the live AI Studio page (2026-12-22) with the built page script and four test chats: one with web search and a program, one long enough to scroll (20 messages), one without thinking, and one of about 2,800 words. With reasoning on and off, every message, its role, its time and all of the thinking were compared with the page, word for word. In Chromium, with the built extension: the button by mouse and keyboard, the link from the real toolbar popup, the warning, and all four formats. On the old layout, all four exports still match v1.3.1. A Markdown export by hand from the toolbar in regular Chrome also matched the page: 20 of 20 messages and all of the thinking.
 
 ## [v1.3.1] - 2026-12-01: Rebuilt extraction engine
 
