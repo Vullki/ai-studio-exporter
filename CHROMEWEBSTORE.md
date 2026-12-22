@@ -14,7 +14,7 @@ Export Google AI Studio chats to Markdown, PDF, JSON & TXT. Obsidian-optimized w
 
 **Detailed Description**
 
-> The text live on the store, read there on 2026-12-22 (an earlier version of this file held a different draft). v1.4.0 changes only the two lines marked NEW; leave the marks out when pasting.
+> The text submitted with v1.4.0 on 2026-12-22, compared with the saved draft. The two lines about Feedback are new since v1.3.1.
 
 AI Studio Exporter transforms your Google AI Studio conversations into beautifully formatted files, optimized for Obsidian and knowledge management workflows.
 
@@ -34,7 +34,7 @@ AI Studio Exporter transforms your Google AI Studio conversations into beautiful
 🔒 PRIVACY FIRST
 - No data collection — zero analytics, zero tracking
 - No external servers — everything runs locally in your browser
-- The Feedback button only opens vullki.com in a new tab, with the extension's name and version in the link (NEW)
+- The Feedback button only opens vullki.com in a new tab, with the extension's name and version in the link
 - No account required — install and start exporting immediately
 - Open source — full transparency at github.com/Vullki/ai-studio-exporter
 
@@ -46,7 +46,7 @@ AI Studio Exporter transforms your Google AI Studio conversations into beautiful
 - Content creators repurposing AI outputs
 
 🌐 LINKS
-- Feedback: press Feedback in the popup for praise, a bug or an idea, no account needed (NEW)
+- Feedback: press Feedback in the popup for praise, a bug or an idea, no account needed
 - Website: https://ai-exporter.pro
 - GitHub: https://github.com/vullki/ai-studio-exporter
 
@@ -66,12 +66,12 @@ English
 | Asset | Dimensions | Status | Filename |
 |-------|-----------|--------|----------|
 | Store Icon | 128×128 PNG | ✅ Ready | `public/icons/icon128.png` |
-| Screenshot (one) | 1280×800 | ✅ Ready for v1.4.0 | `AI-STUDIO-ICONS/store-screenshot-1.4.0.png` |
+| Screenshot (one) | 1280×800 | ✅ Submitted with v1.4.0 | `AI-STUDIO-ICONS/store-screenshot-1.4.0.png` (that folder sits next to this repo, not inside it) |
 | Small Promo Tile | 440×280 | ✅ Ready (v1.3.0) | `AI-STUDIO-ICONS` |
 | Marquee Promo Tile | 1400×560 | ✅ Ready (v1.3.0) | `AI-STUDIO-ICONS` |
 
 ### Screenshot Notes
-The live screenshot still shows the v1.2.0 popup ("Alpha Build", old Report Bug icon). Replace it with the v1.4.0 one, same framing. The promo tiles show no popup and stay valid. Worth adding later: one shot of an exported note open in Obsidian (table, code block, math and the folded Thinking callout), since that is what v1.3.1 improves.
+The v1.4.0 screenshot replaces the old v1.2.0 popup ("Alpha Build", Report Bug icon), same framing. The promo tiles show no popup and stay valid. Worth adding later: one shot of an exported note open in Obsidian (table, code block, math and the folded Thinking callout), since that is what v1.3.1 improves.
 
 ## Permissions Justification
 
@@ -128,7 +128,7 @@ The manifest's `homepage_url` and the popup's GitHub / issues links point at `gi
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 1.4.0 | not released | Feedback button in the popup (opens vullki.com/feedback in a new tab), in place of the Report Bug icon. Thinking exports again after AI Studio's page change; programs Gemini runs are exported as code; missing messages are noted; times and chat names fixed. No new permission. | Prepared, not submitted |
+| 1.4.0 | 2026-12-22 | Feedback button in the popup (opens vullki.com/feedback in a new tab), in place of the Report Bug icon. Thinking exports again after AI Studio's page change; programs Gemini runs are exported as code; missing messages are noted; times and chat names fixed. No new permission. | Submitted 2026-12-22, pending review |
 | 1.3.1 | 2026-11-30 | Rebuilt extraction for AI Studio's current page: correct user/model turns, full long chats, thinking attached to its answer, no UI text, real Markdown (tables, code, lists, checklists, math, footnotes). PDF no longer cut off after the first page; tables as a grid. | Published 2026-12-01 |
 | 1.3.0 | 2026-03-20 | First public release (after 4 review rounds). | Published |
 
@@ -148,8 +148,11 @@ The manifest's `homepage_url` and the popup's GitHub / issues links point at `gi
 | 2026-02-17 | Remote Google Fonts + unused `downloads` | Fonts bundled; Blob downloads | Yes |
 | 2026-03-14 | "Remotely hosted code" (Vite `crossorigin`, jsPDF CDN string) | `stripCrossorigin` plugin + `@rollup/plugin-replace` | Yes, approved 2026-03-20 |
 
-## Package for v1.4.0 (prepared, not submitted)
-- `releases/ai-studio-exporter-v1.4.0.zip` (git-ignored), built from commit `ab8b1f3`: 107 files, 1,797,476 bytes, SHA-256 `18c53a3377b0f0a642b67482711e2f26c32a6adfe4afa43767e12c986a479e93`. Same permissions as 1.3.1.
+## Submission 2026-12-22 (v1.4.0)
+- `releases/ai-studio-exporter-v1.4.0.zip` (git-ignored), built from commit `ab8b1f3`: 107 files, 1,797,476 bytes, SHA-256 `18c53a3377b0f0a642b67482711e2f26c32a6adfe4afa43767e12c986a479e93`. Same permissions as 1.3.1. The same file is on the GitHub release v1.4.0 (downloaded back, hash equal).
+- Description, screenshot and version read back from the saved draft and compared with the files. Privacy answers, permission reasons and distribution unchanged.
+- Submitted with "publish automatically after review" ticked; the dashboard shows "Pending review". The store serves 1.3.1 until Google approves.
+- ai-exporter.pro (popup picture, version in the footer) waits for the approval.
 
 ## Submission 2026-11-30 (v1.3.1)
 - Package `releases/ai-studio-exporter-v1.3.1.zip` (git-ignored), 107 files, 1,805,831 bytes, SHA-256 `50a4bff5c8341724840d023c8a0e4eeb5b1b876fa3d57ecad371bdf7f9a31ecc`. Same permissions as 1.3.0 (`activeTab` + `*://aistudio.google.com/*`), so users see no new permission prompt.

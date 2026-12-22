@@ -2,6 +2,8 @@
 
 ## [v1.4.0] - 2026-12-22: Feedback button, and thinking exports again
 
+On GitHub since 2026-12-22; submitted to the Chrome Web Store the same day, waiting for Google's review.
+
 A way to answer back, and a repair: Google changed the AI Studio page, and the model's thinking had stopped exporting.
 
 **Added**
