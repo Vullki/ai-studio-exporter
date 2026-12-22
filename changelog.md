@@ -11,9 +11,10 @@ A way to answer back, and a repair: Google changed the AI Studio page, and the m
 
 **Fixed**
 - **Thinking is exported again.** AI Studio now keeps it in a new "Thought" row, so v1.3.1 left it out and could add a stray `[Attachment: auto_awesome Thought...]` message, with "Include Reasoning" on or off. It is back in the callout above its answer, first heading included.
-- Slow pages get up to 10 seconds per message instead of 3.
-- Messages have their date and time again (for example "Nov 29, 7:09 PM").
-- A file is no longer named "playground" when AI Studio's heading hasn't caught up with the chat's name.
+- **Programs that Gemini runs** are exported as code, with what they printed. Before, each one became a stray `[Attachment: code Executable code...]` line cut off at 200 characters.
+- **The first message is no longer lost when a chat has just opened.** AI Studio can jump back to the end of the chat while it loads. The export now goes back to a message until it is drawn, for up to 10 seconds instead of 3.
+- Messages have their time again, with the date when AI Studio shows it (for example "Nov 29, 7:09 PM").
+- Files are named after the chat again. AI Studio's heading can say "Playground" for a chat that has a name, and files were called that too.
 - Two exports in a row: the first one no longer clears the second one's "Success" early.
 
 **Changed**
@@ -23,7 +24,9 @@ A way to answer back, and a repair: Google changed the AI Studio page, and the m
 
 No new permission: still `activeTab` and `*://aistudio.google.com/*` only.
 
-**Verified** on the live AI Studio page (2026-12-22) with the built page script and a test chat of about 2,500 words: the exported thinking matches the page word for word, both messages are complete, and the result went through the built popup into all four formats. In Chromium, on stand-in pages for the old and the new AI Studio layout: thinking on and off, slow and missing messages, names, times, the button by mouse and keyboard, and the link from the real toolbar popup. On the old layout, all four exports still match v1.3.1.
+**Tests:** `npm test` now runs the real page script against saved copies of AI Studio's old and new layout (made-up text), so the next change by Google shows up in a test. v1.3.1's script fails most of them.
+
+**Verified** on the live AI Studio page (2026-12-22) with the built page script and four test chats: one with web search and a program, one long enough to scroll (20 messages), one without thinking, and one of about 2,800 words. With reasoning on and off, every message, its role, its time and all of the thinking were compared with the page, word for word. In Chromium, with the built extension: the button by mouse and keyboard, the link from the real toolbar popup, the warning, and all four formats. On the old layout, all four exports still match v1.3.1.
 
 ## [v1.3.1] - 2026-12-01: Rebuilt extraction engine
 

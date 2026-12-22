@@ -13,6 +13,7 @@ declare const chrome: any;
  *                   > ms-prompt-chunk > ms-text-chunk            (the message)
  *                   > ms-prompt-chunk > ms-agent-activity-steps  (collapsed "Thought" row)
  *                   > ms-prompt-chunk > ms-thought-chunk         (the same, before December 2026)
+ *                   > ms-prompt-chunk > ms-code-execution-chunk  (a program Gemini ran, or its output)
  *     .turn-action-strip-meta                                    (date and time)
  *   Turns are virtualized: a turn's content only exists while it is near the
  *   viewport, so each turn is scrolled into view before it is read. The text of
@@ -321,14 +322,25 @@ const isDrawn = (turn: Element): boolean => (turnContent(turn)?.childElementCoun
 
 /**
  * Scrolls a virtualized turn into view and waits until its content is rendered and stable.
- * Returns false if AI Studio never drew it: a slow page gets 10 seconds, a drawn turn 3.
+ * A chat that has just opened can jump back to its end, so an empty turn is scrolled to again
+ * every half second. It gets 10 seconds to be drawn, then 3 for its text to settle.
+ * Returns false if AI Studio never drew it.
  */
 const renderTurn = async (turn: HTMLElement): Promise<boolean> => {
-  turn.scrollIntoView({ block: 'start' });
-  const start = Date.now();
+  let deadline = Date.now() + 10000;
+  let scrolledAt = 0;
+  let drawn = false;
   let lastLength = -1;
-  while (Date.now() - start < (isDrawn(turn) ? 3000 : 10000)) {
+  while (Date.now() < deadline) {
+    if (!drawn && Date.now() - scrolledAt > 500) {
+      turn.scrollIntoView({ block: 'start' });
+      scrolledAt = Date.now();
+    }
     await sleep(75);
+    if (!drawn && isDrawn(turn)) {
+      drawn = true;
+      deadline = Date.now() + 3000;
+    }
     if (!isRendered(turn)) continue;
     const length = (turnContent(turn)?.textContent ?? '').length;
     if (length === lastLength) return true;
@@ -337,15 +349,16 @@ const renderTurn = async (turn: HTMLElement): Promise<boolean> => {
   return isDrawn(turn);
 };
 
-const readThinking = async (thought: Element): Promise<string> => {
+/** Reads the older "Thoughts" panel. Null means the text never loaded. */
+const readThinking = async (thought: Element): Promise<string | null> => {
   const panel = thought.querySelector('mat-expansion-panel');
   const header = panel?.querySelector('mat-expansion-panel-header') as HTMLElement | null;
-  if (!panel || !header) return '';
+  if (!panel || !header) return null;
 
   const wasExpanded = panel.classList.contains('mat-expanded');
   if (!wasExpanded) header.click();
 
-  let text = '';
+  let text: string | null = null;
   for (let i = 0; i < 40; i++) {
     const chunk = panel.querySelector('ms-text-chunk');
     if (chunk && (chunk.textContent ?? '').trim()) {
@@ -417,12 +430,21 @@ const describeAttachment = (chunk: Element): string => {
   return `[Attachment: ${label.slice(0, 200)}]`;
 };
 
+/** A program Gemini ran, or what it printed: the title says which. */
+const readCodeRun = (run: Element): string =>
+  Array.from(run.querySelectorAll('ms-code-block')).map(block => {
+    const title = block.querySelector('.title-text')?.textContent?.trim();
+    const code = block.querySelector('pre')?.textContent ?? '';
+    return joinText(title && `**${title}**`, code.trim() && fenced(code, ''));
+  }).filter(Boolean).join('\n\n');
+
 const MESSAGE_MISSING = '[This message did not load in AI Studio, so it is missing from this export.]';
 const THINKING_MISSING = '[The thinking did not load in AI Studio, so it is missing from this export.]';
 
 /** The action strip has the date and time; the label above the message only has the time, and not always. */
 const readTime = (turn: Element): string => {
-  const strip = turn.querySelector('.turn-action-strip-meta')?.textContent?.trim() ?? '';
+  // The strip can also say how long the answer took ("8:18 AM · 20.2s"); only its first part is the time.
+  const strip = turn.querySelector('.turn-action-strip-meta')?.textContent?.split('·')[0].trim() ?? '';
   if (/\d{1,2}[:.]\d{2}/.test(strip)) return strip;
   return turnContent(turn)?.querySelector('.author-label .timestamp')?.textContent?.trim() ?? '';
 };
@@ -451,6 +473,7 @@ const readTurn = async (
   const timestamp = readTime(turn);
   const parts: string[] = [];
   const thoughts: string[] = [];
+  let hasThinking = false;
 
   for (const child of Array.from(content.children)) {
     if (child.classList.contains('author-label')) continue;
@@ -464,32 +487,31 @@ const readTurn = async (
 
     for (const chunk of chunks) {
       const activity = chunk.querySelector('ms-agent-activity-steps');
-      if (activity) {
+      const thought = activity ?? chunk.querySelector('ms-thought-chunk');
+      if (thought) {
+        hasThinking = true;
         if (includeThinking) {
-          const text = await readActivity(activity);
+          const text = await (activity ? readActivity(activity) : readThinking(thought));
           if (text === null) report.missing++;
           const thinking = text ?? THINKING_MISSING;
           if (thinking) thoughts.push(thinking);
         }
         continue;
       }
-      const thought = chunk.querySelector('ms-thought-chunk');
-      if (thought) {
-        if (includeThinking) {
-          const text = await readThinking(thought);
-          if (text) thoughts.push(text);
-        }
-        continue;
-      }
       const textChunk = chunk.querySelector('ms-text-chunk');
-      const text = textChunk ? toMarkdown(textChunk) : describeAttachment(chunk);
+      const codeRun = chunk.querySelector('ms-code-execution-chunk');
+      const text = textChunk ? toMarkdown(textChunk) : codeRun ? readCodeRun(codeRun) : describeAttachment(chunk);
       if (text) parts.push(text);
     }
   }
 
   restoreCode();
 
-  const body = parts.join('\n\n').trim();
+  let body = parts.join('\n\n').trim();
+  if (!body && !hasThinking) {
+    report.missing++;
+    body = MESSAGE_MISSING;
+  }
   const thinking = thoughts.join('\n\n').trim();
 
   // Empty turns are kept here so their timestamp can be carried; foldThoughtTurns drops them.
