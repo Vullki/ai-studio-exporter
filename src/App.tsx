@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   FileJson, FileText, FileCode, FileType, CheckCircle2,
   AlertCircle, Loader2, Sparkles, RefreshCcw, Layout,
@@ -20,8 +20,10 @@ const App: React.FC = () => {
   const [status, setStatus] = useState<'IDLE' | 'LOADING' | 'SUCCESS' | 'ERROR'>('IDLE');
   const [errorMessage, setErrorMessage] = useState('');
   const [showGuide, setShowGuide] = useState(false);
+  const successTimer = useRef<number>();
 
   const handleExport = async (format: ExportFormat) => {
+    window.clearTimeout(successTimer.current);
     setStatus('LOADING');
     setErrorMessage('');
 
@@ -79,8 +81,14 @@ const App: React.FC = () => {
           break;
       }
 
+      if (response.missing) {
+        const count = response.missing === 1 ? '1 message' : `${response.missing} messages`;
+        setStatus('ERROR');
+        setErrorMessage(`Saved, but ${count} did not load. Scroll the chat and try again.`);
+        return;
+      }
       setStatus('SUCCESS');
-      setTimeout(() => setStatus('IDLE'), 3000);
+      successTimer.current = window.setTimeout(() => setStatus('IDLE'), 3000);
     } catch (err: any) {
       console.error(err);
       setStatus('ERROR');
@@ -185,7 +193,7 @@ const App: React.FC = () => {
           {status === 'ERROR' && (
             <div className="flex flex-col items-center gap-2">
               <div className="flex items-center gap-2">
-                <AlertCircle className="w-4 h-4" />
+                <AlertCircle className="w-4 h-4 shrink-0" />
                 <span className="text-[10px] font-bold uppercase tracking-wider text-center">{errorMessage}</span>
               </div>
               {errorMessage.includes('reload') && (

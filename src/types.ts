@@ -21,6 +21,7 @@ export interface ExtractResponse {
   data?: ChatMessage[];
   error?: string;
   title?: string;
+  missing?: number; // Messages AI Studio never loaded; the file has a note in their place
 }
 
 export type ExportFormat = 'MARKDOWN' | 'JSON' | 'PDF' | 'TXT';

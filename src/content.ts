@@ -1,19 +1,22 @@
 declare const chrome: any;
 
 /**
- * AI Studio Exporter: content script (v1.3.1 engine)
+ * AI Studio Exporter: content script (v1.4.0 engine)
  *
  * Reads the conversation from AI Studio's own chat components and converts the
  * rendered DOM back into Markdown. Self-contained on purpose: MV3 content
  * scripts are classic scripts, so this file must not import anything.
  *
- * DOM map (verified on aistudio.google.com, 2026-11-29):
- *   ms-chat-turn > .chat-turn-container.(user|model)
+ * DOM map (verified on aistudio.google.com, 2026-12-22):
+ *   ms-chat-turn > .chat-turn-container.(user|model)[.activity-trace-turn]
  *     .turn-content > .author-label .timestamp
- *                   > ms-prompt-chunk > ms-text-chunk     (the message)
- *                   > ms-prompt-chunk > ms-thought-chunk  (collapsed "Thoughts")
+ *                   > ms-prompt-chunk > ms-text-chunk            (the message)
+ *                   > ms-prompt-chunk > ms-agent-activity-steps  (collapsed "Thought" row)
+ *                   > ms-prompt-chunk > ms-thought-chunk         (the same, before December 2026)
+ *     .turn-action-strip-meta                                    (date and time)
  *   Turns are virtualized: a turn's content only exists while it is near the
- *   viewport, so each turn is scrolled into view before it is read.
+ *   viewport, so each turn is scrolled into view before it is read. The text of
+ *   an activity step only exists once its row has been opened.
  */
 
 enum MessageRole {
@@ -299,6 +302,9 @@ const toMarkdown = (root: Element): string =>
 /* Turn reading                                                              */
 /* ------------------------------------------------------------------------ */
 
+const joinText = (...parts: (string | undefined)[]): string | undefined =>
+  parts.filter(Boolean).join('\n\n') || undefined;
+
 const turnContent = (turn: Element) => turn.querySelector('.turn-content');
 
 const isRendered = (turn: Element): boolean => {
@@ -310,18 +316,25 @@ const isRendered = (turn: Element): boolean => {
   );
 };
 
-/** Scrolls a virtualized turn into view and waits until its content is rendered and stable. */
+/** AI Studio leaves a turn completely empty until it draws it. */
+const isDrawn = (turn: Element): boolean => (turnContent(turn)?.childElementCount ?? 0) > 0;
+
+/**
+ * Scrolls a virtualized turn into view and waits until its content is rendered and stable.
+ * Returns false if AI Studio never drew it: a slow page gets 10 seconds, a drawn turn 3.
+ */
 const renderTurn = async (turn: HTMLElement): Promise<boolean> => {
   turn.scrollIntoView({ block: 'start' });
+  const start = Date.now();
   let lastLength = -1;
-  for (let i = 0; i < 40; i++) {
+  while (Date.now() - start < (isDrawn(turn) ? 3000 : 10000)) {
     await sleep(75);
     if (!isRendered(turn)) continue;
     const length = (turnContent(turn)?.textContent ?? '').length;
     if (length === lastLength) return true;
     lastLength = length;
   }
-  return isRendered(turn);
+  return isDrawn(turn);
 };
 
 const readThinking = async (thought: Element): Promise<string> => {
@@ -347,6 +360,42 @@ const readThinking = async (thought: Element): Promise<string> => {
   return text;
 };
 
+/** Reads an activity block's steps, then closes the rows it had to open. Null means the text never loaded. */
+const readActivity = async (block: Element): Promise<string | null> => {
+  const opened: HTMLElement[] = [];
+  const openRows = (selector: string) =>
+    block.querySelectorAll<HTMLElement>(`${selector}[aria-expanded="false"]`).forEach(row => {
+      if (opened.includes(row)) return;
+      row.click();
+      opened.push(row);
+    });
+  const details = () => Array.from(block.querySelectorAll('.step-detail-container'));
+
+  openRows('.steps-header');
+  let lastLength = 0;
+  let stable = 0;
+  for (let i = 0; i < 40; i++) {
+    openRows('.tool-summary-row');
+    await sleep(75);
+    const lengths = details().map(detail => (detail.textContent ?? '').trim().length);
+    const total = lengths.reduce((sum, length) => sum + length, 0);
+    stable = total === lastLength ? stable + 1 : 0;
+    lastLength = total;
+    // A step can have no text of its own, so don't wait the full time for it.
+    if (total > 0 && stable >= (lengths.every(Boolean) ? 1 : 10)) break;
+  }
+
+  const loaded = lastLength > 0 || details().length === 0;
+  const text = Array.from(block.querySelectorAll('.step-item')).map(step => {
+    const title = step.querySelector('.tool-primary')?.textContent?.trim();
+    const detail = step.querySelector('.step-detail-container');
+    return joinText(title && `**${title}**`, detail ? toMarkdown(detail) : '');
+  }).filter(Boolean).join('\n\n');
+
+  opened.reverse().forEach(row => row.click());
+  return loaded ? text : null;
+};
+
 /** Expands collapsed code blocks so their source is in the DOM. Returns a function that restores them. */
 const expandCodeBlocks = async (turn: Element): Promise<() => void> => {
   const opened: HTMLElement[] = [];
@@ -368,16 +417,38 @@ const describeAttachment = (chunk: Element): string => {
   return `[Attachment: ${label.slice(0, 200)}]`;
 };
 
-const readTurn = async (turn: HTMLElement, includeThinking: boolean): Promise<ChatMessage | null> => {
+const MESSAGE_MISSING = '[This message did not load in AI Studio, so it is missing from this export.]';
+const THINKING_MISSING = '[The thinking did not load in AI Studio, so it is missing from this export.]';
+
+/** The action strip has the date and time; the label above the message only has the time, and not always. */
+const readTime = (turn: Element): string => {
+  const strip = turn.querySelector('.turn-action-strip-meta')?.textContent?.trim() ?? '';
+  if (/\d{1,2}[:.]\d{2}/.test(strip)) return strip;
+  return turnContent(turn)?.querySelector('.author-label .timestamp')?.textContent?.trim() ?? '';
+};
+
+const readTurn = async (
+  turn: HTMLElement,
+  includeThinking: boolean,
+  report: { missing: number }
+): Promise<ChatMessage | null> => {
   const container = turn.querySelector('.chat-turn-container');
   const role = container?.classList.contains('user') ? MessageRole.USER : MessageRole.MODEL;
 
-  await renderTurn(turn);
+  const drawn = await renderTurn(turn);
   const content = turnContent(turn);
   if (!content) return null;
+  if (!drawn) {
+    const thoughtOnly = !!container?.classList.contains('activity-trace-turn');
+    if (thoughtOnly && !includeThinking) return null;
+    report.missing++;
+    return thoughtOnly
+      ? { role, content: '', thinking: THINKING_MISSING, timestamp: '' }
+      : { role, content: MESSAGE_MISSING, timestamp: '' };
+  }
 
   const restoreCode = await expandCodeBlocks(turn);
-  const timestamp = content.querySelector('.author-label .timestamp')?.textContent?.trim() ?? '';
+  const timestamp = readTime(turn);
   const parts: string[] = [];
   const thoughts: string[] = [];
 
@@ -392,6 +463,16 @@ const readTurn = async (turn: HTMLElement, includeThinking: boolean): Promise<Ch
     }
 
     for (const chunk of chunks) {
+      const activity = chunk.querySelector('ms-agent-activity-steps');
+      if (activity) {
+        if (includeThinking) {
+          const text = await readActivity(activity);
+          if (text === null) report.missing++;
+          const thinking = text ?? THINKING_MISSING;
+          if (thinking) thoughts.push(thinking);
+        }
+        continue;
+      }
       const thought = chunk.querySelector('ms-thought-chunk');
       if (thought) {
         if (includeThinking) {
@@ -419,9 +500,6 @@ const readTurn = async (turn: HTMLElement, includeThinking: boolean): Promise<Ch
     timestamp
   };
 };
-
-const joinText = (...parts: (string | undefined)[]): string | undefined =>
-  parts.filter(Boolean).join('\n\n') || undefined;
 
 /**
  * AI Studio shows a model's thoughts as their own turn (which carries the timestamp),
@@ -457,9 +535,9 @@ const foldThoughtTurns = (messages: ChatMessage[]): ChatMessage[] => {
   return result;
 };
 
-const scrapeChat = async (includeThinking: boolean): Promise<ChatMessage[]> => {
+const scrapeChat = async (includeThinking: boolean): Promise<{ messages: ChatMessage[]; missing: number }> => {
   const turns = Array.from(document.querySelectorAll('ms-chat-turn')) as HTMLElement[];
-  if (turns.length === 0) return [];
+  const report = { missing: 0 };
 
   const scroller = document.querySelector('ms-autoscroll-container') as HTMLElement | null;
   const savedScroll = scroller?.scrollTop ?? null;
@@ -467,14 +545,17 @@ const scrapeChat = async (includeThinking: boolean): Promise<ChatMessage[]> => {
   const messages: ChatMessage[] = [];
   try {
     for (const turn of turns) {
-      const msg = await readTurn(turn, includeThinking);
+      const msg = await readTurn(turn, includeThinking, report);
       if (msg) messages.push(msg);
     }
   } finally {
     if (scroller && savedScroll !== null) scroller.scrollTop = savedScroll;
   }
-  return foldThoughtTurns(messages);
+  return { messages: foldThoughtTurns(messages), missing: report.missing };
 };
+
+/** What AI Studio shows while the heading or the tab doesn't carry the chat's own name. */
+const NOT_A_NAME = /^(playground|google ai studio)$/i;
 
 const getTitle = (): string => {
   const selectors = ['h1.mode-title', '.page-title', 'input[aria-label="Rename prompt"]', 'header h1'];
@@ -483,9 +564,10 @@ const getTitle = (): string => {
     if (!el) continue;
     const raw = 'value' in el && typeof el.value === 'string' && el.value ? el.value : el.textContent ?? '';
     const text = raw.replace(/\bedit\b\s*$/, '').trim();
-    if (text) return text;
+    if (text && !NOT_A_NAME.test(text)) return text;
   }
-  return document.title.replace(/\s*[|-]\s*Google AI Studio\s*$/, '').trim() || 'AI Studio Chat';
+  const tabName = document.title.replace(/\s*[|-]\s*Google AI Studio\s*$/, '').trim();
+  return tabName && !NOT_A_NAME.test(tabName) ? tabName : 'AI Studio Chat';
 };
 
 let busy = false;
@@ -499,11 +581,11 @@ chrome.runtime.onMessage.addListener((request: any, _sender: any, sendResponse: 
   busy = true;
   (async () => {
     try {
-      const messages = await scrapeChat(!!request.includeThinking);
+      const { messages, missing } = await scrapeChat(!!request.includeThinking);
       if (messages.length === 0) {
         sendResponse({ success: false, error: 'No conversation found. Open a chat in AI Studio and try again.' });
       } else {
-        sendResponse({ success: true, data: messages, title: getTitle() });
+        sendResponse({ success: true, data: messages, title: getTitle(), missing });
       }
     } catch (e) {
       sendResponse({ success: false, error: (e as Error).message });

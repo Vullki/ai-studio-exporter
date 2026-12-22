@@ -128,19 +128,19 @@ The manifest's `homepage_url` and the popup's GitHub / issues links point at `gi
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 1.4.0 | not released | Feedback button in the popup (opens vullki.com/feedback in a new tab), in place of the Report Bug icon. Exports unchanged, no new permission. | Prepared, not submitted |
+| 1.4.0 | not released | Feedback button in the popup (opens vullki.com/feedback in a new tab), in place of the Report Bug icon. Thinking exports again after AI Studio's page change; missing messages are noted; dates and chat names fixed. No new permission. | Prepared, not submitted |
 | 1.3.1 | 2026-11-30 | Rebuilt extraction for AI Studio's current page: correct user/model turns, full long chats, thinking attached to its answer, no UI text, real Markdown (tables, code, lists, checklists, math, footnotes). PDF no longer cut off after the first page; tables as a grid. | Published 2026-12-01 |
 | 1.3.0 | 2026-03-20 | First public release (after 4 review rounds). | Published |
 
 ## Review Notes
 
 ### Known Issues / Limitations
-- **Reasoning is not exported on today's AI Studio (found 2026-12-22; same page script in v1.3.1 and in the first 1.4.0 build).** AI Studio replaced its "Thoughts" panel (`ms-thought-chunk`) with an activity block (`ms-agent-activity-steps`). The thinking is missing, and a junk `[Attachment: auto_awesome Thought ...]` message can appear in its place, with "Include Reasoning" on or off. The "Reasoning Block Extraction" line in the store description is not true until this is fixed.
-- **A message can be left out without a warning.** The script waits up to 3 seconds for AI Studio to draw each message; if it is still empty after that, the message is skipped and the export still reports success. Seen once on 2026-12-22 in a background window drawing about 1 frame a second. Not seen, and not tested, at normal speed.
-- **Message times moved** to `.turn-action-strip-meta` for messages without the old label, so most times come out empty.
+- **v1.3.1, live on the store, does not export reasoning on today's AI Studio (found 2026-12-22, fixed in v1.4.0).** AI Studio replaced its "Thoughts" panel (`ms-thought-chunk`) with an activity block (`ms-agent-activity-steps`), and moved the message times to `.turn-action-strip-meta`. The "Reasoning Block Extraction" line in the store description is true again from v1.4.0.
+- A message AI Studio does not draw within 10 seconds is replaced by a note in the file, and the popup says so.
+- Activity blocks with tool steps (search, code execution) were only tested on a stand-in page, not on a live chat.
 - PDF export uses a built-in font without Arabic or Cyrillic glyphs; such text is replaced by a short note in the PDF (emoji are left out). Markdown, JSON and TXT keep everything.
 - Attachments in a chat (images, audio, files) are noted as `[Attachment: ...]`, not exported.
-- If AI Studio changes its page structure again, export will stop with a clear "No conversation found" message instead of producing a broken file.
+- If AI Studio changes its page structure again, an export can stop with "No conversation found" or lose a part, as reasoning did in December 2026. Re-test on a live chat before each release.
 
 ### Rejection History
 | Date | Reason | Fix Applied | Resubmitted |
@@ -150,7 +150,6 @@ The manifest's `homepage_url` and the popup's GitHub / issues links point at `gi
 | 2026-03-14 | "Remotely hosted code" (Vite `crossorigin`, jsPDF CDN string) | `stripCrossorigin` plugin + `@rollup/plugin-replace` | Yes, approved 2026-03-20 |
 
 ## Submission 2026-11-30 (v1.3.1)
-- Package `releases/ai-studio-exporter-v1.4.0.zip` (git-ignored), built from `1864b78`: 107 files, 1,796,581 bytes, SHA-256 `9e14df101259c126ab5d5809c6cf2295bc55627a56ab56b9b3f1500b096cd48c`. Same permissions as 1.3.1. It has the reasoning bug above; a fix needs a new package.
 - Package `releases/ai-studio-exporter-v1.3.1.zip` (git-ignored), 107 files, 1,805,831 bytes, SHA-256 `50a4bff5c8341724840d023c8a0e4eeb5b1b876fa3d57ecad371bdf7f9a31ecc`. Same permissions as 1.3.0 (`activeTab` + `*://aistudio.google.com/*`), so users see no new permission prompt.
 - Store description edited to match the real features: removed the claims of YAML frontmatter, tags and wikilinks (the export never added them), added Whole Conversations and the PDF script limit, GitHub link moved from DVRK-ORG to Vullki.
 - Privacy policy URL changed as above. Homepage `ai-exporter.pro` and support URL `github.com/vullki/ai-studio-exporter/issues` checked: both 200.

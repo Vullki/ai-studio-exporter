@@ -1,11 +1,20 @@
 # Changelog - AI Studio Export (Obsidian Edition)
 
-## [v1.4.0] - Unreleased: Feedback button
+## [v1.4.0] - Unreleased: Feedback button, and thinking exports again
 
-A way to answer back. The exports are the same as in v1.3.1.
+A way to answer back, and a repair: Google changed the AI Studio page, and the model's thinking had stopped exporting.
 
 **Added**
 - **A Feedback button** in the popup, next to "How to use". It opens [vullki.com/feedback](https://vullki.com/feedback/?tool=ai-studio-exporter) in a new tab for praise, a bug, an idea or a concern; no GitHub account needed. The link carries the extension's name and version, and nothing from your conversations, your account or your tab.
+
+- **A warning when a message is missing.** If AI Studio never draws a message, the file has a note in its place and the popup says how many did not load. Before, the message was left out and the popup said "Success".
+
+**Fixed**
+- **Thinking is exported again.** AI Studio now keeps it in a new "Thought" row, so v1.3.1 left it out and could add a stray `[Attachment: auto_awesome Thought...]` message, with "Include Reasoning" on or off. It is back in the callout above its answer, first heading included.
+- Slow pages get up to 10 seconds per message instead of 3.
+- Messages have their date and time again (for example "Nov 29, 7:09 PM").
+- A file is no longer named "playground" when AI Studio's heading hasn't caught up with the chat's name.
+- Two exports in a row: the first one no longer clears the second one's "Success" early.
 
 **Changed**
 - The button replaces the small "Report Bug" icon, which led to GitHub Issues and dropped out of view when "How to use" was open. The GitHub star link stays.
@@ -14,7 +23,7 @@ A way to answer back. The exports are the same as in v1.3.1.
 
 No new permission: still `activeTab` and `*://aistudio.google.com/*` only.
 
-**Verified** in Chromium with the built extension: the button by mouse and keyboard, its hover light, focus ring and reduced motion, and the link opened from the real toolbar popup. All four exports, with reasoning on and off, were compared with v1.3.1 on a stand-in AI Studio page: Markdown, JSON and TXT are identical, and the PDF differs only in its random file id.
+**Verified** on the live AI Studio page (2026-12-22) with the built page script and a test chat of about 2,500 words: the exported thinking matches the page word for word, both messages are complete, and the result went through the built popup into all four formats. In Chromium, on stand-in pages for the old and the new AI Studio layout: thinking on and off, slow and missing messages, names, times, the button by mouse and keyboard, and the link from the real toolbar popup. On the old layout, all four exports still match v1.3.1.
 
 ## [v1.3.1] - 2026-12-01: Rebuilt extraction engine
 
