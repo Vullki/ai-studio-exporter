@@ -149,6 +149,7 @@ The manifest's `homepage_url` and the popup's GitHub / issues links point at `gi
 | 2026-03-14 | "Remotely hosted code" (Vite `crossorigin`, jsPDF CDN string) | `stripCrossorigin` plugin + `@rollup/plugin-replace` | Yes, approved 2026-03-20 |
 
 ## Package for v1.4.0 (prepared, not submitted)
+- `releases/ai-studio-exporter-v1.4.0.zip` (git-ignored), built from commit `ab8b1f3`: 107 files, 1,797,476 bytes, SHA-256 `18c53a3377b0f0a642b67482711e2f26c32a6adfe4afa43767e12c986a479e93`. Same permissions as 1.3.1.
 
 ## Submission 2026-11-30 (v1.3.1)
 - Package `releases/ai-studio-exporter-v1.3.1.zip` (git-ignored), 107 files, 1,805,831 bytes, SHA-256 `50a4bff5c8341724840d023c8a0e4eeb5b1b876fa3d57ecad371bdf7f9a31ecc`. Same permissions as 1.3.0 (`activeTab` + `*://aistudio.google.com/*`), so users see no new permission prompt.
