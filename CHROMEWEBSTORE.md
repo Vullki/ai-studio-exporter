@@ -149,6 +149,9 @@ The manifest's `homepage_url` and the popup's GitHub / issues links point at `gi
 | 2026-02-17 | Remote Google Fonts + unused `downloads` | Fonts bundled; Blob downloads | Yes |
 | 2026-03-14 | "Remotely hosted code" (Vite `crossorigin`, jsPDF CDN string) | `stripCrossorigin` plugin + `@rollup/plugin-replace` | Yes, approved 2026-03-20 |
 
+## Package for v1.4.0 (prepared, not submitted)
+- `releases/ai-studio-exporter-v1.4.0.zip` (git-ignored), built from commit `9c5db45`: 107 files, 1,797,345 bytes, SHA-256 `81770727d262b5900f0185a7cb9c701877341ba53469c932a58cb7f60e091eb7`. Same permissions as 1.3.1.
+
 ## Submission 2026-11-30 (v1.3.1)
 - Package `releases/ai-studio-exporter-v1.3.1.zip` (git-ignored), 107 files, 1,805,831 bytes, SHA-256 `50a4bff5c8341724840d023c8a0e4eeb5b1b876fa3d57ecad371bdf7f9a31ecc`. Same permissions as 1.3.0 (`activeTab` + `*://aistudio.google.com/*`), so users see no new permission prompt.
 - Store description edited to match the real features: removed the claims of YAML frontmatter, tags and wikilinks (the export never added them), added Whole Conversations and the PDF script limit, GitHub link moved from DVRK-ORG to Vullki.
