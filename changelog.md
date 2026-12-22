@@ -1,12 +1,11 @@
 # Changelog - AI Studio Export (Obsidian Edition)
 
-## [v1.4.0] - Unreleased: Feedback button, and thinking exports again
+## [v1.4.0] - 2026-12-22: Feedback button, and thinking exports again
 
 A way to answer back, and a repair: Google changed the AI Studio page, and the model's thinking had stopped exporting.
 
 **Added**
 - **A Feedback button** in the popup, next to "How to use". It opens [vullki.com/feedback](https://vullki.com/feedback/?tool=ai-studio-exporter) in a new tab for praise, a bug, an idea or a concern; no GitHub account needed. The link carries the extension's name and version, and nothing from your conversations, your account or your tab.
-
 - **A warning when a message is missing.** If AI Studio never draws a message, the file has a note in its place and the popup says how many did not load. Before, the message was left out and the popup said "Success".
 
 **Fixed**
