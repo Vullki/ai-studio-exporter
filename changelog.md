@@ -1,6 +1,6 @@
 # Changelog - AI Studio Export (Obsidian Edition)
 
-## [v1.4.0] - 2026-12-22: Feedback button
+## [v1.4.0] - Unreleased: Feedback button
 
 A way to answer back. The exports are the same as in v1.3.1.
 
