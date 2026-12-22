@@ -2,13 +2,18 @@ import React, { useState } from 'react';
 import {
   FileJson, FileText, FileCode, FileType, CheckCircle2,
   AlertCircle, Loader2, Sparkles, RefreshCcw, Layout,
-  Github, MessageSquare, HelpCircle, ExternalLink, Info
+  Github, HelpCircle, ExternalLink, Info
 } from 'lucide-react';
 import { Button } from './components/Button';
+import { FeedbackLink } from './components/FeedbackLink';
 import { ExportFormat, ExtractResponse } from './types';
 import { formatMarkdown, formatTxt, generatePdf, downloadFile, fileSafeName } from './services/exportService';
 
 declare const chrome: any;
+
+// Read from the installed manifest. `vite dev` has no extension runtime, so it shows "dev".
+const version: string =
+  (typeof chrome !== 'undefined' && chrome.runtime?.getManifest?.().version) || 'dev';
 
 const App: React.FC = () => {
   const [includeThinking, setIncludeThinking] = useState(true);
@@ -198,20 +203,23 @@ const App: React.FC = () => {
 
       {/* Support & Help Hub */}
       <div className="mt-8 pt-6 border-t border-white/5 flex flex-col gap-4">
-        {/* Quick Guide Toggle */}
-        <button
-          onClick={() => setShowGuide(!showGuide)}
-          className={`
-            w-full py-2 px-4 rounded-xl border flex items-center justify-between transition-all duration-300
-            ${showGuide ? 'bg-blue-500/10 border-blue-500/30 text-blue-400' : 'bg-white/5 border-white/10 text-white/40 hover:bg-white/10'}
-          `}
-        >
-          <div className="flex items-center gap-2">
-            <HelpCircle className="w-4 h-4" />
-            <span className="text-[10px] font-bold uppercase tracking-wider">How to use</span>
-          </div>
-          <Info className={`w-3 h-3 transition-transform ${showGuide ? 'rotate-180' : ''}`} />
-        </button>
+        {/* Quick Guide Toggle + Feedback */}
+        <div className="grid grid-cols-2 gap-3">
+          <button
+            onClick={() => setShowGuide(!showGuide)}
+            className={`
+              py-2 px-4 rounded-xl border flex items-center justify-between transition-all duration-300
+              ${showGuide ? 'bg-blue-500/10 border-blue-500/30 text-blue-400' : 'bg-white/5 border-white/10 text-white/40 hover:bg-white/10'}
+            `}
+          >
+            <div className="flex items-center gap-2">
+              <HelpCircle className="w-4 h-4" />
+              <span className="text-[10px] font-bold uppercase tracking-wider">How to use</span>
+            </div>
+            <Info className={`w-3 h-3 transition-transform ${showGuide ? 'rotate-180' : ''}`} />
+          </button>
+          <FeedbackLink version={version} />
+        </div>
 
         {/* Expandable Guide */}
         {showGuide && (
@@ -245,21 +253,11 @@ const App: React.FC = () => {
               <Github className="w-4 h-4" />
               <span className="absolute -top-8 left-1/2 -translate-x-1/2 bg-black text-[8px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-white/10">Star Repo</span>
             </a>
-            <a
-              href="https://github.com/Vullki/ai-studio-exporter/issues"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white/20 hover:text-white/60 transition-colors group relative"
-              title="Report Bug"
-            >
-              <MessageSquare className="w-4 h-4" />
-              <span className="absolute -top-8 left-1/2 -translate-x-1/2 bg-black text-[8px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-white/10">Report Bug</span>
-            </a>
           </div>
 
           <div className="flex flex-col items-end">
             <p className="text-[9px] text-white/10 font-black tracking-tight uppercase whitespace-nowrap">
-              v1.3.1 • <span className="text-white/30">Stable Build</span>
+              v{version} • <span className="text-white/30">Stable Build</span>
             </p>
             <p className="text-[10px] text-white/10 font-bold tracking-widest uppercase mt-0.5" style={{ fontFamily: 'Orbitron, sans-serif' }}>
               CRAFTED WITH 🖤

@@ -25,6 +25,7 @@
     --border: #1F1F1F;
     --accent: #E5E5E5;
     --glass: rgba(10, 10, 10, 0.75);
+    --cyan: #00C7C8;
   }
 
   body {
@@ -61,6 +62,71 @@
     border: 1px solid rgba(255, 255, 255, 0.05);
     backdrop-filter: blur(12px);
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+  }
+
+  /* Feedback: a thread ending in a dot, in the logo's cyan. On hover, light runs along it. */
+  .feedback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top-color: rgba(255, 255, 255, 0.18);
+    border-radius: 0.75rem;
+    background: linear-gradient(to bottom, #1c1c1c, #0c0c0c);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: border-color 0.3s, color 0.3s, box-shadow 0.3s;
+  }
+
+  .feedback path {
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+
+  .feedback-thread {
+    stroke: rgba(255, 255, 255, 0.45);
+  }
+
+  .feedback-glint {
+    stroke: #7ff4f5;
+    stroke-dasharray: 12 60;
+    stroke-dashoffset: 13;
+  }
+
+  .feedback circle {
+    fill: var(--cyan);
+  }
+
+  .feedback:hover,
+  .feedback:focus-visible {
+    border-color: rgba(0, 199, 200, 0.45);
+    color: #fff;
+    box-shadow: 0 0 16px rgba(0, 199, 200, 0.12);
+  }
+
+  .feedback:hover .feedback-glint,
+  .feedback:focus-visible .feedback-glint {
+    stroke-dashoffset: -52;
+    transition: stroke-dashoffset 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .feedback:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .feedback,
+    .feedback:hover .feedback-glint,
+    .feedback:focus-visible .feedback-glint {
+      transition: none;
+    }
   }
 }
 
