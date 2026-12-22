@@ -2,7 +2,7 @@
 
 [![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-Published-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/ai-studio-exporter-obsidi/ilkhnmgiliicnmheodofikeeaibfdddk)
-[![Version](https://img.shields.io/badge/Version-1.3.0-black)](https://chromewebstore.google.com/detail/ai-studio-exporter-obsidi/ilkhnmgiliicnmheodofikeeaibfdddk)
+[![Version](https://img.shields.io/chrome-web-store/v/ilkhnmgiliicnmheodofikeeaibfdddk?label=Version&color=black)](https://chromewebstore.google.com/detail/ai-studio-exporter-obsidi/ilkhnmgiliicnmheodofikeeaibfdddk)
 
 > **Hyper Mode for your Conversations.** Export Google AI Studio chats to MD, PDF, JSON, or TXT with a state-of-the-art interface.
 
@@ -94,5 +94,6 @@ If you prefer to build from source or want to contribute:
 - 🌐 **Website**: [ai-exporter.pro](https://ai-exporter.pro)
 - 🏪 **Chrome Web Store**: [Install Extension](https://chromewebstore.google.com/detail/ai-studio-exporter-obsidi/ilkhnmgiliicnmheodofikeeaibfdddk)
 - 📜 **Changelog**: [changelog.md](changelog.md)
+- 💬 **Feedback**: the button in the popup, or [vullki.com/feedback](https://vullki.com/feedback/?tool=ai-studio-exporter)
 
 ---

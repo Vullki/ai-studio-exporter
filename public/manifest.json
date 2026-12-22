@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AI Studio Exporter | Obsidian Edition",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "description": "Export Google AI Studio chats to Markdown, PDF, JSON & TXT. Obsidian-optimized with reasoning block extraction.",
   "homepage_url": "https://github.com/Vullki/ai-studio-exporter",
   "permissions": [

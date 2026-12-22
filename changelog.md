@@ -1,5 +1,21 @@
 # Changelog - AI Studio Export (Obsidian Edition)
 
+## [v1.4.0] - 2026-12-22: Feedback button
+
+A way to answer back. The exports are the same as in v1.3.1.
+
+**Added**
+- **A Feedback button** in the popup, next to "How to use". It opens [vullki.com/feedback](https://vullki.com/feedback/?tool=ai-studio-exporter) in a new tab for praise, a bug, an idea or a concern; no GitHub account needed. The link carries the extension's name and version, and nothing from your conversations, your account or your tab.
+
+**Changed**
+- The button replaces the small "Report Bug" icon, which led to GitHub Issues and dropped out of view when "How to use" was open. The GitHub star link stays.
+- The version in the popup's footer now comes from the manifest, so it can't go stale.
+- The privacy policy has a short section on the button.
+
+No new permission: still `activeTab` and `*://aistudio.google.com/*` only.
+
+**Verified** in Chromium with the built extension: the button by mouse and keyboard, its hover light, focus ring and reduced motion, and the link opened from the real toolbar popup. All four exports, with reasoning on and off, were compared with v1.3.1 on a stand-in AI Studio page: Markdown, JSON and TXT are identical, and the PDF differs only in its random file id.
+
 ## [v1.3.1] - 2026-12-01: Rebuilt extraction engine
 
 Built 2026-11-29, live on the Chrome Web Store since 2026-12-01.
