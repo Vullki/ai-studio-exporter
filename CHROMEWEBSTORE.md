@@ -1,6 +1,6 @@
 # Chrome Web Store Listing — AI Studio Exporter | Obsidian Edition
 
-> Last Updated: 2026-12-22
+> Last Updated: 2026-12-23
 >
 > Single source of truth for the Developer Dashboard. `STORE_LISTING.md` is the older v1.3.0 draft and still lists permissions the extension no longer asks for (`scripting`, `downloads`); use this file instead.
 
@@ -129,14 +129,14 @@ The manifest's `homepage_url` and the popup's GitHub / issues links point at `gi
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
 | next | not released | PDF library jsPDF 3.0.4 → 4.2.1 (security notices in features the extension does not use). Exports unchanged. No new permission, no change to the listing or the privacy answers. | Prepared, not submitted; version number not set |
-| 1.4.0 | 2026-12-22 | Feedback button in the popup (opens vullki.com/feedback in a new tab), in place of the Report Bug icon. Thinking exports again after AI Studio's page change; programs Gemini runs are exported as code; missing messages are noted; times and chat names fixed. No new permission. | Submitted 2026-12-22, pending review |
+| 1.4.0 | 2026-12-22 | Feedback button in the popup (opens vullki.com/feedback in a new tab), in place of the Report Bug icon. Thinking exports again after AI Studio's page change; programs Gemini runs are exported as code; missing messages are noted; times and chat names fixed. No new permission. | Published 2026-12-23 |
 | 1.3.1 | 2026-11-30 | Rebuilt extraction for AI Studio's current page: correct user/model turns, full long chats, thinking attached to its answer, no UI text, real Markdown (tables, code, lists, checklists, math, footnotes). PDF no longer cut off after the first page; tables as a grid. | Published 2026-12-01 |
 | 1.3.0 | 2026-03-20 | First public release (after 4 review rounds). | Published |
 
 ## Review Notes
 
 ### Known Issues / Limitations
-- **v1.3.1, live on the store, does not export reasoning on today's AI Studio (found 2026-12-22, fixed in v1.4.0).** AI Studio replaced its "Thoughts" panel (`ms-thought-chunk`) with an activity block (`ms-agent-activity-steps`), and moved the message times to `.turn-action-strip-meta`. The "Reasoning Block Extraction" line in the store description is true again from v1.4.0.
+- **v1.3.1, on the store until 2026-12-23, does not export reasoning on today's AI Studio (found 2026-12-22, fixed in v1.4.0).** AI Studio replaced its "Thoughts" panel (`ms-thought-chunk`) with an activity block (`ms-agent-activity-steps`), and moved the message times to `.turn-action-strip-meta`. The "Reasoning Block Extraction" line in the store description is true again from v1.4.0.
 - A message AI Studio does not draw within 10 seconds is replaced by a note in the file, and the popup says so.
 - PDF export uses a built-in font without Arabic or Cyrillic glyphs; such text is replaced by a short note in the PDF (emoji are left out). Markdown, JSON and TXT keep everything.
 - Attachments in a chat (images, audio, files) are noted as `[Attachment: ...]`, not exported.
@@ -154,8 +154,8 @@ The manifest's `homepage_url` and the popup's GitHub / issues links point at `gi
 ## Submission 2026-12-22 (v1.4.0)
 - `releases/ai-studio-exporter-v1.4.0.zip` (git-ignored), built from commit `ab8b1f3`: 107 files, 1,797,476 bytes, SHA-256 `18c53a3377b0f0a642b67482711e2f26c32a6adfe4afa43767e12c986a479e93`. Same permissions as 1.3.1. The same file is on the GitHub release v1.4.0 (downloaded back, hash equal).
 - Description, screenshot and version read back from the saved draft and compared with the files. Privacy answers, permission reasons and distribution unchanged.
-- Submitted with "publish automatically after review" ticked; the dashboard shows "Pending review". The store serves 1.3.1 until Google approves.
-- ai-exporter.pro (popup picture, version in the footer) waits for the approval.
+- Submitted with "publish automatically after review" ticked; the dashboard showed "Pending review". Approved and published on 2026-12-23.
+- ai-exporter.pro (popup picture, version in the footer) updated on 2026-12-23, after the approval.
 
 ## Submission 2026-11-30 (v1.3.1)
 - Package `releases/ai-studio-exporter-v1.3.1.zip` (git-ignored), 107 files, 1,805,831 bytes, SHA-256 `50a4bff5c8341724840d023c8a0e4eeb5b1b876fa3d57ecad371bdf7f9a31ecc`. Same permissions as 1.3.0 (`activeTab` + `*://aistudio.google.com/*`), so users see no new permission prompt.
